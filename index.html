@@ -1655,3 +1655,357 @@
 
     renderCatalog();
   </script>
+<script>
+    /* ================= PACK 3: GAMES 37 - 52 ================= */
+
+    // 37. TOWER OF HANOI
+    registerGame('hanoi', 'Tower of Hanoi', 'Puzzle', (root, status) => {
+      let pegs = [[3,2,1], [], []], sel = null, moves = 0;
+      root.innerHTML = `<div id="hnP" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto;"></div><button type="button" class="action-btn" id="hnR">Reset Tower</button>`;
+      const draw = () => {
+        const box = root.querySelector('#hnP'); box.innerHTML = '';
+        pegs.forEach((peg, idx) => {
+          const col = document.createElement('button'); col.type = 'button'; col.className = 'cell-btn';
+          col.style.cssText = `min-height:130px;flex-direction:column-reverse;gap:4px;padding:8px;border-color:${sel===idx?'#58a6ff':'#30363d'};`;
+          peg.forEach(sz => {
+            const disk = document.createElement('div');
+            disk.style.cssText = `height:16px;width:${sz*24+20}px;background:${sz===3?'#ef4444':sz===2?'#eab308':'#22c55e'};border-radius:6px;`;
+            col.appendChild(disk);
+          });
+          const lbl = document.createElement('span'); lbl.style.cssText = 'font-size:0.75rem;color:#8b949e;margin-top:6px;'; lbl.textContent = 'Peg ' + (idx + 1);
+          col.appendChild(lbl);
+          col.onclick = () => {
+            if (sel === null) { if (peg.length) sel = idx; }
+            else {
+              if (sel !== idx && pegs[sel].length) {
+                const top = pegs[sel][pegs[sel].length - 1];
+                const dst = peg[peg.length - 1];
+                if (!dst || top < dst) { peg.push(pegs[sel].pop()); moves++; }
+              }
+              sel = null;
+            }
+            if (pegs[2].length === 3) status.textContent = `Solved in ${moves} moves! 🎉`;
+            else status.textContent = `Moves: ${moves} (Move all disks to Peg 3)`;
+            draw();
+          };
+          box.appendChild(col);
+        });
+      };
+      const init = () => { pegs = [[3,2,1], [], []]; sel = null; moves = 0; status.textContent = 'Moves: 0 (Move all disks to Peg 3)'; draw(); };
+      root.querySelector('#hnR').onclick = init;
+      init();
+    });
+
+    // 38. NIM STRATEGY
+    registerGame('nim', 'Nim Stones', 'Puzzle', (root, status) => {
+      let stones = 15;
+      root.innerHTML = `<div id="nmS" style="font-size:1.4rem;margin:0.6rem 0;"></div><div class="cta-group cta-center" id="nmB"></div><button type="button" class="action-btn" id="nmR">New Game</button>`;
+      const draw = () => {
+        root.querySelector('#nmS').textContent = '🪨'.repeat(stones) + ` (${stones} left)`;
+        if (stones <= 0) status.textContent = 'Game Over! Last stone taken.';
+      };
+      [1,2,3].forEach(n => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'action-btn'; b.textContent = `Take ${n}`;
+        b.onclick = () => {
+          if (stones <= 0) return;
+          stones = Math.max(0, stones - n);
+          if (stones === 0) { status.textContent = 'You took the last stone — AI Wins!'; draw(); return; }
+          const ai = Math.min(stones, Math.max(1, ((stones - 1) % 4) || 1));
+          stones -= ai;
+          status.textContent = stones === 0 ? 'AI took the last stone — You Win! 🎉' : `AI took ${ai}. Your turn!`;
+          draw();
+        };
+        root.querySelector('#nmB').appendChild(b);
+      });
+      const init = () => { stones = 15; status.textContent = 'Avoid taking the last stone!'; draw(); };
+      root.querySelector('#nmR').onclick = init;
+      init();
+    });
+
+    // 39. PIG DICE
+    registerGame('pigdice', 'Pig Dice', 'Arcade', (root, status) => {
+      let total = 0, turnSc = 0;
+      root.innerHTML = `<div class="cta-group cta-center"><button class="action-btn" id="pgRoll">Roll 🎲</button><button class="action-btn" id="pgHold">Hold 💾</button><button class="action-btn" id="pgRst">Reset</button></div>`;
+      const upd = msg => status.textContent = `${msg} | Total: ${total} | Turn: ${turnSc}`;
+      root.querySelector('#pgRoll').onclick = () => {
+        const d = Math.floor(Math.random() * 6) + 1;
+        if (d === 1) { turnSc = 0; upd('Rolled 1! Turn lost'); }
+        else { turnSc += d; upd(`Rolled ${d}!`); }
+      };
+      root.querySelector('#pgHold').onclick = () => {
+        total += turnSc; turnSc = 0;
+        upd(total >= 50 ? 'Reached 50+! You Win! 🎉' : 'Banked points!');
+      };
+      root.querySelector('#pgRst').onclick = () => { total = 0; turnSc = 0; upd('New Pig Dice'); };
+      upd('Reach 50 points!');
+    });
+
+    // 40. TYPING SPEED (WPM)
+    registerGame('typing', 'Typing Speed', 'Reflex', (root, status) => {
+      const phrases = ['maaranvibes mini arcade','play fast and beat high scores','web games run smooth on github pages'];
+      let target = '', start = 0;
+      root.innerHTML = `<div id="tpPrompt" style="font-weight:700;margin-bottom:0.6rem;color:#58a6ff;"></div><input id="tpIn" class="search-input" placeholder="Type the phrase above..." style="max-width:340px;" /><button type="button" class="action-btn" id="tpN">New Phrase</button>`;
+      const init = () => {
+        target = phrases[Math.floor(Math.random() * phrases.length)];
+        root.querySelector('#tpPrompt').textContent = target;
+        const inp = root.querySelector('#tpIn'); inp.value = ''; inp.focus(); start = 0;
+        status.textContent = 'Start typing to begin timer...';
+      };
+      root.querySelector('#tpIn').oninput = e => {
+        if (!start) start = performance.now();
+        if (e.target.value === target) {
+          const secs = (performance.now() - start) / 1000;
+          const wpm = Math.round((target.split(' ').length / secs) * 60);
+          status.textContent = `Done in ${secs.toFixed(1)}s (~${wpm} WPM)! 🎉`;
+        }
+      };
+      root.querySelector('#tpN').onclick = init;
+      init();
+    });
+
+    // 41. COLOR MATCH SPEED
+    registerGame('colormatch', 'Color Match Speed', 'Reflex', (root, status) => {
+      const cols = [['RED','#ef4444'],['GREEN','#22c55e'],['BLUE','#3b82f6'],['YELLOW','#eab308']];
+      let sc = 0, ink = cols[0][1];
+      root.innerHTML = `<div id="cmWord" style="font-size:2rem;font-weight:900;margin:0.5rem 0;"></div><div class="cta-group cta-center" id="cmBtns"></div>`;
+      const next = () => {
+        const w = cols[Math.floor(Math.random() * cols.length)][0];
+        const c = cols[Math.floor(Math.random() * cols.length)][1];
+        ink = c;
+        const el = root.querySelector('#cmWord'); el.textContent = w; el.style.color = c;
+      };
+      cols.forEach(([label, hex]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'action-btn'; b.textContent = label;
+        b.onclick = () => { sc = hex === ink ? sc + 1 : Math.max(0, sc - 1); status.textContent = `Score: ${sc} (Pick INK color)`; next(); };
+        root.querySelector('#cmBtns').appendChild(b);
+      });
+      status.textContent = 'Score: 0 (Pick INK color)';
+      next();
+    });
+
+    // 42. NUMBER GUESS
+    registerGame('numguess', 'Number Guess (1–100)', 'Puzzle', (root, status) => {
+      let secret = 0, tries = 0;
+      root.innerHTML = `<input id="ngIn" type="number" min="1" max="100" class="search-input" style="max-width:110px;" placeholder="1-100" /><button type="button" class="action-btn" id="ngGo">Guess</button><button type="button" class="action-btn" id="ngR">Reset</button>`;
+      const reset = () => { secret = Math.floor(Math.random() * 100) + 1; tries = 0; status.textContent = 'Guess a number from 1 to 100'; };
+      root.querySelector('#ngGo').onclick = () => {
+        const v = Number(root.querySelector('#ngIn').value); if (!v) return;
+        tries++;
+        if (v === secret) status.textContent = `Correct! ${secret} in ${tries} tries 🎉`;
+        else status.textContent = v < secret ? `Higher than ${v} (Tries: ${tries})` : `Lower than ${v} (Tries: ${tries})`;
+      };
+      root.querySelector('#ngR').onclick = reset;
+      reset();
+    });
+
+    // 43. CLICK SPEED (5s CPS)
+    registerGame('cps', 'Click Speed (5s)', 'Reflex', (root, status) => {
+      let clicks = 0, running = false, t = null;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+      b.style.cssText = 'width:100%;height:150px;font-size:1.3rem;'; b.textContent = 'Click Fast for 5 Seconds!';
+      b.onclick = () => {
+        if (!running) {
+          running = true; clicks = 1; status.textContent = 'Go! 5s timer running...';
+          t = setTimeout(() => { running = false; status.textContent = `5s Done! ${clicks} clicks (${(clicks / 5).toFixed(1)} CPS)`; b.textContent = 'Click to Run Again'; }, 5000);
+        } else { clicks++; b.textContent = `Clicks: ${clicks}`; }
+      };
+      root.appendChild(b);
+      return () => clearTimeout(t);
+    });
+
+    // 44. RHYTHM TAP
+    registerGame('rhythm', 'Rhythm Tap', 'Reflex', (root, status) => {
+      let pos = 0, sc = 0, iv = null;
+      root.innerHTML = `
+        <div style="width:100%;max-width:300px;height:28px;background:#090c10;border:1px solid #30363d;border-radius:999px;margin:0 auto 0.8rem;position:relative;overflow:hidden;">
+          <div style="position:absolute;left:44%;width:12%;height:100%;background:rgba(88,166,255,0.45);"></div>
+          <div id="rhDot" style="position:absolute;top:5px;width:18px;height:18px;border-radius:50%;background:#3fb950;left:0;"></div>
+        </div>
+        <button type="button" class="action-btn" id="rhTap">TAP ON BEAT</button>`;
+      iv = setInterval(() => { pos = (pos + 2.5) % 94; root.querySelector('#rhDot').style.left = pos + '%'; }, 20);
+      root.querySelector('#rhTap').onclick = () => {
+        const hit = Math.abs(pos - 45) < 10;
+        sc = hit ? sc + 10 : Math.max(0, sc - 5);
+        status.textContent = `${hit ? 'On Beat! 🎯' : 'Off Beat!'} Score: ${sc}`;
+      };
+      status.textContent = 'Tap when the dot enters the blue zone!';
+      return () => clearInterval(iv);
+    });
+
+    // 45. MAZE ESCAPE
+    registerGame('maze', 'Maze Escape', 'Puzzle', (root, status) => {
+      const G = [
+        [0,0,1,0,0,0],
+        [1,0,1,0,1,0],
+        [0,0,0,0,1,0],
+        [0,1,1,1,1,0],
+        [0,0,0,0,0,2]
+      ];
+      let px = 0, py = 0;
+      root.innerHTML = `<div class="board-grid" id="mzG" style="grid-template-columns:repeat(6,44px);"></div><div class="dpad"><div></div><button id="mzU">▲</button><div></div><button id="mzL">◀</button><button id="mzD">▼</button><button id="mzR">▶</button></div>`;
+      const draw = () => {
+        const el = root.querySelector('#mzG'); el.innerHTML = '';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+          const d = document.createElement('div'); d.className = 'cell-btn'; d.style.cssText = 'width:44px;height:44px;font-size:1.2rem;';
+          if (px === c && py === r) d.textContent = '🟢';
+          else if (G[r][c] === 1) { d.style.background = '#30363d'; }
+          else if (G[r][c] === 2) d.textContent = '🏁';
+          el.appendChild(d);
+        }
+      };
+      const mv = (dx, dy) => {
+        const nx = px + dx, ny = py + dy;
+        if (G[ny]?.[nx] !== undefined && G[ny][nx] !== 1) {
+          px = nx; py = ny;
+          status.textContent = G[ny][nx] === 2 ? 'Escaped the Maze! 🎉' : 'Find the 🏁 flag';
+          draw();
+        }
+      };
+      root.querySelector('#mzU').onclick = () => mv(0, -1); root.querySelector('#mzD').onclick = () => mv(0, 1);
+      root.querySelector('#mzL').onclick = () => mv(-1, 0); root.querySelector('#mzR').onclick = () => mv(1, 0);
+      status.textContent = 'Find the 🏁 flag'; draw();
+    });
+
+    // 46. PATTERN LOCK
+    registerGame('pattern', 'Pattern Lock', 'Reflex', (root, status) => {
+      let pat = [], step = 0;
+      root.innerHTML = `<div class="board-grid" id="ptG" style="grid-template-columns:repeat(3,64px);"></div><button type="button" class="action-btn" id="ptN">New Pattern</button>`;
+      const btns = Array.from({ length: 9 }, (_, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+        b.style.cssText = 'width:64px;height:64px;font-size:1rem;'; b.textContent = i + 1;
+        b.onclick = () => {
+          if (!pat.length) return;
+          if (pat[step] === i) {
+            b.style.background = '#2ea043'; step++;
+            if (step === pat.length) status.textContent = 'Pattern Unlocked! 🎉';
+          } else { status.textContent = 'Wrong node! Press New Pattern'; pat = []; }
+        };
+        root.querySelector('#ptG').appendChild(b); return b;
+      });
+      const start = () => {
+        btns.forEach(b => b.style.background = '#0d1117');
+        pat = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5).slice(0, 4);
+        step = 0;
+        status.textContent = 'Memorize order: ' + pat.map(x => x + 1).join(' → ');
+        setTimeout(() => { status.textContent = 'Tap the 4 nodes in order!'; }, 1500);
+      };
+      root.querySelector('#ptN').onclick = start;
+      start();
+    });
+
+    // 47. MAGIC SQUARE (3x3)
+    registerGame('magicsq', 'Magic Square (15)', 'Puzzle', (root, status) => {
+      let g = [2,7,6,9,5,1,4,3,8].sort(() => Math.random() - 0.5), sel = null;
+      root.innerHTML = `<div class="board-grid" id="msqG" style="grid-template-columns:repeat(3,66px);"></div><button type="button" class="action-btn" id="msqS">Shuffle</button>`;
+      const check = () => {
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        return lines.every(l => g[l[0]] + g[l[1]] + g[l[2]] === 15);
+      };
+      const draw = () => {
+        const el = root.querySelector('#msqG'); el.innerHTML = '';
+        g.forEach((v, i) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.cssText = `width:66px;height:66px;font-size:1.3rem;border-color:${sel===i?'#58a6ff':'#30363d'};`;
+          b.textContent = v;
+          b.onclick = () => {
+            if (sel === null) sel = i;
+            else { [g[sel], g[i]] = [g[i], g[sel]]; sel = null; }
+            status.textContent = check() ? 'Every line sums to 15! Solved 🎉' : 'Swap numbers so rows/cols/diagonals = 15';
+            draw();
+          };
+          el.appendChild(b);
+        });
+      };
+      root.querySelector('#msqS').onclick = () => { g = [2,7,6,9,5,1,4,3,8].sort(() => Math.random() - 0.5); sel = null; status.textContent = 'Make every row, col & diagonal = 15'; draw(); };
+      status.textContent = 'Make every row, col & diagonal = 15'; draw();
+    });
+
+    // 48. EVEN / ODD DUEL
+    registerGame('evenodd', 'Even or Odd Duel', 'Arcade', (root, status) => {
+      let sc = 0;
+      root.innerHTML = `<div class="cta-group cta-center"><button class="action-btn" id="eoE">Even</button><button class="action-btn" id="eoO">Odd</button></div>`;
+      const pick = guess => {
+        const n = Math.floor(Math.random() * 99) + 1;
+        const ok = (n % 2 === 0 && guess === 'even') || (n % 2 === 1 && guess === 'odd');
+        sc = ok ? sc + 1 : 0;
+        status.textContent = `Rolled ${n} (${n % 2 === 0 ? 'Even' : 'Odd'}) — ${ok ? 'Correct!' : 'Wrong!'} Streak: ${sc}`;
+      };
+      root.querySelector('#eoE').onclick = () => pick('even');
+      root.querySelector('#eoO').onclick = () => pick('odd');
+      status.textContent = 'Even or Odd? Streak: 0';
+    });
+
+    // 49. BLACKJACK 21
+    registerGame('bj21', 'Blackjack 21', 'Arcade', (root, status) => {
+      let total = 0;
+      root.innerHTML = `<div class="cta-group cta-center"><button class="action-btn" id="bjH">Hit Card</button><button class="action-btn" id="bjS">Stand</button><button class="action-btn" id="bjN">New Hand</button></div>`;
+      const newHand = () => { total = Math.floor(Math.random() * 10) + 2 + Math.floor(Math.random() * 10) + 2; status.textContent = `Your Hand: ${total}`; };
+      root.querySelector('#bjH').onclick = () => {
+        total += Math.floor(Math.random() * 10) + 2;
+        status.textContent = total > 21 ? `Bust! (${total} > 21)` : `Your Hand: ${total}`;
+      };
+      root.querySelector('#bjS').onclick = () => {
+        const dealer = Math.floor(Math.random() * 7) + 16;
+        if (total > 21) status.textContent = 'Already busted!';
+        else if (dealer > 21 || total > dealer) status.textContent = `You Win! (${total} vs Dealer ${dealer}) 🎉`;
+        else status.textContent = `Dealer Wins (${dealer} vs ${total})`;
+      };
+      root.querySelector('#bjN').onclick = newHand;
+      newHand();
+    });
+
+    // 50. DICE DUEL
+    registerGame('diceduel', 'Dice Duel', 'Arcade', (root, status) => {
+      let w = 0, l = 0;
+      root.innerHTML = `<button type="button" class="action-btn" id="ddR">Roll Dice 🎲</button>`;
+      root.querySelector('#ddR').onclick = () => {
+        const p = Math.floor(Math.random() * 6) + 1, ai = Math.floor(Math.random() * 6) + 1;
+        if (p > ai) w++; else if (ai > p) l++;
+        status.textContent = `You: ${p} vs AI: ${ai} → ${p > ai ? 'You Win!' : ai > p ? 'AI Wins!' : 'Tie!'} (${w}W - ${l}L)`;
+      };
+      status.textContent = 'Roll higher than AI!';
+    });
+
+    // 51. WORD CHAIN
+    registerGame('wordchain', 'Word Chain', 'Puzzle', (root, status) => {
+      let last = 'ARCADE', used = new Set(['ARCADE']), sc = 0;
+      root.innerHTML = `<input id="wcIn" class="search-input" placeholder="Word starting with A..." style="max-width:200px;" /><button type="button" class="action-btn" id="wcGo">Submit</button>`;
+      status.textContent = `Current: ${last} → Next must start with "${last[last.length - 1]}"`;
+      root.querySelector('#wcGo').onclick = () => {
+        const w = root.querySelector('#wcIn').value.toUpperCase().trim();
+        const need = last[last.length - 1];
+        if (!w || w[0] !== need || used.has(w)) { status.textContent = `Invalid or repeated! Must start with "${need}"`; return; }
+        used.add(w); sc++; last = w; root.querySelector('#wcIn').value = '';
+        status.textContent = `Chain: ${last} (Score: ${sc}) → Next starts with "${last[last.length - 1]}"`;
+      };
+    });
+
+    // 52. TRIVIA BLITZ
+    registerGame('trivia', 'Trivia Blitz', 'Puzzle', (root, status) => {
+      const qs = [
+        ['How many squares on a standard chessboard?', ['64','48','72'], 0],
+        ['What does HTML stand for?', ['HyperText Markup Language','High Transfer Mode Link','Home Tool Markup'], 0],
+        ['Which planet is closest to the Sun?', ['Venus','Mercury','Mars'], 1]
+      ];
+      let idx = 0, sc = 0;
+      root.innerHTML = `<div id="trQ" style="font-weight:700;margin-bottom:0.6rem;"></div><div class="cta-group cta-center" id="trA"></div>`;
+      const show = () => {
+        const [q, opts] = qs[idx % qs.length];
+        root.querySelector('#trQ').textContent = q;
+        const box = root.querySelector('#trA'); box.innerHTML = '';
+        opts.forEach((op, i) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'action-btn'; b.textContent = op;
+          b.onclick = () => {
+            if (i === qs[idx % qs.length][2]) sc += 10;
+            idx++; status.textContent = `Score: ${sc}`; show();
+          };
+          box.appendChild(b);
+        });
+      };
+      status.textContent = 'Score: 0'; show();
+    });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
