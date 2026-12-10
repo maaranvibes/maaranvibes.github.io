@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maaran (@maaranvibes) — Official Website</title>
+  <title>Maaran (@maaranvibes) — Official Website & 50+ Game Arcade</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -13,23 +13,16 @@
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #58a6ff;
+      --game-green: #2ea043;
+      --game-green-hover: #3fb950;
       --yt-red: #ff0033;
       --yt-red-hover: #d9002b;
       --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       --radius: 12px;
-      --max-width: 960px;
+      --max-width: 980px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
@@ -37,8 +30,1036 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    /* Navigation */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
+    .nav-container {
+      max-width: var(--max-width); margin: 0 auto; padding: 0.95rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.02em; }
+    .logo:hover { text-decoration: none; color: var(--accent); }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 0.75rem; }
+    nav a { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .nav-pill {
+      color: #fff !important; padding: 0.42rem 0.9rem; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; border: none; transition: transform 0.15s, opacity 0.2s;
+    }
+    .nav-pill:hover { opacity: 0.92; transform: translateY(-1px); }
+    .nav-game { background: var(--game-green); }
+    .nav-yt { background: var(--yt-red); }
+    .nav-ig { background: var(--ig-gradient); }
+
+    /* Layout */
+    main { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 1.75rem; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+
+    /* Hero */
+    .hero { padding: 5.5rem 0 4.5rem; }
+    .badge {
+      display: inline-block; background: rgba(255, 0, 51, 0.12); color: #ff4d6d;
+      border: 1px solid rgba(255, 0, 51, 0.35); padding: 0.3rem 0.85rem;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 640px; margin-bottom: 2rem; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.78rem 1.35rem;
+      border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-youtube { background: var(--yt-red); color: #fff; }
+    .btn-instagram { background: var(--ig-gradient); color: #fff; }
+    .btn-game { background: var(--game-green); color: #fff; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--yt-red); transform: translateY(-2px); }
+    .card-games {
+      border-color: rgba(46, 160, 67, 0.55);
+      background: linear-gradient(160deg, #111d17, var(--surface));
+      cursor: pointer;
+    }
+    .card-games:hover { border-color: var(--game-green-hover); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .tag {
+      font-size: 0.75rem; background: var(--bg); color: var(--muted);
+      border: 1px solid var(--border); padding: 0.2rem 0.55rem; border-radius: 6px;
+    }
+    .play-link { background: none; border: none; color: var(--game-green-hover); font-size: 0.92rem; font-weight: 700; padding: 0; }
+
+    /* Community & Footer */
+    .contact-box {
+      background: linear-gradient(145deg, #1a1116, var(--surface));
+      border: 1px solid rgba(255, 0, 51, 0.35); border-radius: var(--radius);
+      padding: 2.5rem 2rem; text-align: center;
+    }
+    .contact-box p { color: var(--muted); max-width: 540px; margin: 0 auto 1.6rem; }
+    .cta-center { justify-content: center; }
+    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.6rem; }
+    footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+    /* Arcade Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(1, 4, 9, 0.88); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 0.75rem; overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .arcade-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 680px; padding: 1.25rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.75); margin: auto;
+    }
+    .arcade-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); margin-bottom: 0.9rem;
+    }
+    .close-btn {
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.35rem 0.75rem; font-weight: 600;
+    }
+    .close-btn:hover { color: var(--text); border-color: var(--text); }
+
+    /* Game Selector Directory */
+    .arcade-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .search-input {
+      flex: 1 1 180px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 0.45rem 0.75rem; font-size: 0.88rem;
+    }
+    .cat-btn {
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.4rem 0.7rem; font-size: 0.8rem; font-weight: 600;
+    }
+    .cat-btn.active { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+    .game-catalog {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 0.45rem; max-height: 360px; overflow-y: auto; padding-right: 4px;
+    }
+    .catalog-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.55rem 0.6rem; text-align: left; color: var(--text);
+      font-size: 0.82rem; font-weight: 600; transition: border-color 0.15s, background 0.15s;
+    }
+    .catalog-item:hover { border-color: var(--game-green-hover); background: var(--surface-hover); }
+    .catalog-item span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+    /* Active Game Stage */
+    .stage-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.75rem; gap: 0.5rem;
+    }
+    .back-btn {
+      background: var(--bg); color: var(--accent); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.82rem; font-weight: 600;
+    }
+    .game-status { font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 0.7rem; }
+    .stage-body { text-align: center; }
+    .action-btn {
+      margin-top: 0.75rem; background: var(--accent); color: #0d1117; border: none;
+      border-radius: 8px; padding: 0.5rem 1.1rem; font-weight: 700; font-size: 0.86rem;
+    }
+    .mode-row { display: flex; justify-content: center; gap: 0.45rem; margin-bottom: 0.65rem; }
+    .mode-pill {
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.32rem 0.75rem; font-size: 0.8rem; font-weight: 600;
+    }
+    .mode-pill.active { background: var(--game-green); color: #fff; border-color: var(--game-green); }
+
+    /* Shared Mini Boards */
+    .board-grid { display: grid; gap: 5px; justify-content: center; margin: 0 auto; }
+    .cell-btn {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .cell-btn:hover { border-color: var(--accent); }
+    .chess-board {
+      display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+      width: 100%; max-width: 352px; aspect-ratio: 1/1; margin: 0 auto;
+      border: 2px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .chess-sq { display: flex; align-items: center; justify-content: center; font-size: 1.75rem; border: none; }
+    .chess-sq.light { background: #ebecd0; color: #111827; }
+    .chess-sq.dark { background: #779556; color: #111827; }
+    .chess-sq.selected { outline: 3px solid #58a6ff; outline-offset: -3px; }
+    .chess-sq.legal::after { content: ""; width: 28%; height: 28%; border-radius: 50%; background: rgba(0,0,0,0.35); }
+    .dpad { display: grid; grid-template-columns: repeat(3, 46px); gap: 5px; justify-content: center; margin-top: 0.65rem; }
+    .dpad button { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; height: 40px; font-weight: 700; }
+
+    @media (max-width: 640px) { .hide-mobile { display: none; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">@maaranvibes</a>
+      <nav>
+        <ul>
+          <li class="hide-mobile"><a href="#videos">Explore</a></li>
+          <li><button type="button" class="nav-pill nav-game" onclick="openArcade()">🎮 50+ Games</button></li>
+          <li><a href="https://www.youtube.com/@maaranvibes?sub_confirmation=1" target="_blank" rel="noopener" class="nav-pill nav-yt">▶ Subscribe</a></li>
+          <li><a href="https://www.instagram.com/maaranvibes/" target="_blank" rel="noopener" class="nav-pill nav-ig">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">▶ Creator • @maaranvibes</span>
+      <h1>Hey, I'm Maaran.<br />Subscribe, Follow & Play 50+ Games.</h1>
+      <p>
+        Welcome to my official hub! Watch my YouTube Shorts, follow @maaranvibes on Instagram, or open the built-in Mega Arcade packed with board, puzzle, reflex, and arcade classics.
+      </p>
+      <div class="cta-group">
+        <a href="https://www.youtube.com/@maaranvibes?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-youtube">▶ Subscribe on YouTube</a>
+        <a href="https://www.instagram.com/maaranvibes/" target="_blank" rel="noopener" class="btn btn-instagram">Follow on Instagram</a>
+        <button type="button" class="btn btn-game" onclick="openArcade()">🎮 Open 50+ Games Arcade</button>
+      </div>
+    </section>
+
+    <section id="videos">
+      <h2>Explore @maaranvibes</h2>
+      <div class="grid">
+        <article class="card card-games" onclick="openArcade()">
+          <div>
+            <h3>🎮 Mega Arcade (50+ Games)</h3>
+            <p>Play Chess (AI & 2P), Checkers, Connect 4, 2048, Minesweeper, Sudoku, Simon Says, Aim Trainer, and more right in your browser!</p>
+            <div class="tags">
+              <span class="tag">Chess AI/2P</span>
+              <span class="tag">Board & Puzzle</span>
+              <span class="tag">Reflex & Arcade</span>
+            </div>
+          </div>
+          <button type="button" class="play-link">Browse All Games →</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>YouTube Shorts (@maaranvibes)</h3>
+            <p>Fast-paced animated stories, relatable moments, and viral edits uploaded regularly on YouTube.</p>
+            <div class="tags"><span class="tag">YouTube</span><span class="tag">Shorts</span></div>
+          </div>
+          <a href="https://www.youtube.com/@maaranvibes?sub_confirmation=1" target="_blank" rel="noopener">Subscribe →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Instagram (@maaranvibes)</h3>
+            <p>Follow @maaranvibes on Instagram for Reels, clips, and daily updates from the community.</p>
+            <div class="tags"><span class="tag">Instagram</span><span class="tag">Reels</span></div>
+          </div>
+          <a href="https://www.instagram.com/maaranvibes/" target="_blank" rel="noopener">Follow @maaranvibes →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="subscribe">
+      <div class="contact-box">
+        <h2>Join the @maaranvibes Community</h2>
+        <p>Subscribe on YouTube, follow @maaranvibes on Instagram, or challenge yourself in the Mega Arcade.</p>
+        <div class="cta-group cta-center">
+          <a href="https://www.youtube.com/@maaranvibes?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-youtube">Subscribe on YouTube</a>
+          <a href="https://www.instagram.com/maaranvibes/" target="_blank" rel="noopener" class="btn btn-instagram">Follow on Instagram</a>
+          <button type="button" class="btn btn-game" onclick="openArcade()">🎮 Play Games</button>
+        </div>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@maaranvibes" target="_blank" rel="noopener">YouTube (@maaranvibes)</a>
+          <a href="https://www.instagram.com/maaranvibes/" target="_blank" rel="noopener">Instagram (@maaranvibes)</a>
+          <a href="https://github.com/maaranvibes" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Maaran (@maaranvibes). All rights reserved.</p>
+  </footer>
+
+  <!-- Mega Arcade Modal -->
+  <div class="modal-overlay" id="arcadeModal" onclick="if(event.target===this) closeArcade()">
+    <div class="arcade-box">
+      <div class="arcade-header">
+        <h3 id="arcadeTitle">🎮 @maaranvibes Mega Arcade</h3>
+        <button type="button" class="close-btn" onclick="closeArcade()">Close ×</button>
+      </div>
+
+      <!-- Directory View -->
+      <div id="catalogView">
+        <div class="arcade-controls">
+          <input type="text" id="gameSearch" class="search-input" placeholder="Search games (e.g. Chess, 2048, Reflex)..." oninput="renderCatalog()" />
+          <button type="button" class="cat-btn active" onclick="setCategory('All', this)">All</button>
+          <button type="button" class="cat-btn" onclick="setCategory('Board', this)">Board</button>
+          <button type="button" class="cat-btn" onclick="setCategory('Puzzle', this)">Puzzle</button>
+          <button type="button" class="cat-btn" onclick="setCategory('Reflex', this)">Reflex</button>
+          <button type="button" class="cat-btn" onclick="setCategory('Arcade', this)">Arcade</button>
+        </div>
+        <div class="game-catalog" id="gameCatalog"></div>
+      </div>
+
+      <!-- Active Game View -->
+      <div id="stageView" style="display:none;">
+        <div class="stage-topbar">
+          <button type="button" class="back-btn" onclick="showCatalog()">← All Games</button>
+          <strong id="activeGameName">Game</strong>
+          <span style="width:70px;"></span>
+        </div>
+        <div class="game-status" id="stageStatus">Ready</div>
+        <div class="stage-body" id="stageBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= ARCADE REGISTRY ENGINE ================= */
+    window.GAMES = {};
+    let activeCat = 'All';
+    let cleanupFn = null;
+
+    function registerGame(id, title, category, mountFn) {
+      window.GAMES[id] = { id, title, category, mountFn };
+    }
+
+    function openArcade(gameId) {
+      document.getElementById('arcadeModal').classList.add('open');
+      if (gameId && window.GAMES[gameId]) launchGame(gameId);
+      else showCatalog();
+    }
+
+    function closeArcade() {
+      document.getElementById('arcadeModal').classList.remove('open');
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+    }
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('gameSearch').value.toLowerCase();
+      const box = document.getElementById('gameCatalog');
+      const list = Object.values(window.GAMES).filter(g =>
+        (activeCat === 'All' || g.category === activeCat) &&
+        g.title.toLowerCase().includes(q)
+      );
+      document.getElementById('arcadeTitle').textContent = `🎮 @maaranvibes Arcade (${Object.keys(window.GAMES).length} Games)`;
+      box.innerHTML = list.map((g, i) =>
+        `<button type="button" class="catalog-item" onclick="launchGame('${g.id}')">${i + 1}. ${g.title}<span>${g.category}</span></button>`
+      ).join('');
+    }
+
+    function showCatalog() {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      document.getElementById('stageView').style.display = 'none';
+      document.getElementById('catalogView').style.display = 'block';
+      renderCatalog();
+    }
+
+    function launchGame(id) {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      const g = window.GAMES[id];
+      if (!g) return;
+      document.getElementById('catalogView').style.display = 'none';
+      document.getElementById('stageView').style.display = 'block';
+      document.getElementById('activeGameName').textContent = g.title;
+      const body = document.getElementById('stageBody');
+      const status = document.getElementById('stageStatus');
+      body.innerHTML = '';
+      cleanupFn = g.mountFn(body, status) || null;
+    }
+
+    /* ================= PACK 1: GAMES 1 - 18 ================= */
+
+    // 1. CHESS (AI & 2P)
+    registerGame('chess', 'Chess (AI & 2P)', 'Board', (root, status) => {
+      const GLYPHS = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
+      const VALS = { P:100, N:320, B:330, R:500, Q:900, K:20000 };
+      let mode = 'ai', turn = 'w', sel = null, legals = [], over = false, timer = null;
+      let board = [];
+      root.innerHTML = `
+        <div class="mode-row">
+          <button type="button" class="mode-pill active" id="chAi">vs AI (White)</button>
+          <button type="button" class="mode-pill" id="ch2p">2 Players</button>
+        </div>
+        <div class="chess-board" id="chB"></div>
+        <button type="button" class="action-btn" id="chReset">New Match</button>`;
+      const inB = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+      const pseudo = (b, r, c) => {
+        const p = b[r][c]; if (!p) return [];
+        const col = p[0], t = p[1], en = col === 'w' ? 'b' : 'w', ms = [];
+        const slide = ds => ds.forEach(([dr, dc]) => {
+          let nr = r + dr, nc = c + dc;
+          while (inB(nr, nc)) {
+            if (!b[nr][nc]) ms.push({ r: nr, c: nc });
+            else { if (b[nr][nc][0] === en) ms.push({ r: nr, c: nc }); break; }
+            nr += dr; nc += dc;
+          }
+        });
+        if (t === 'P') {
+          const d = col === 'w' ? -1 : 1, sr = col === 'w' ? 6 : 1;
+          if (inB(r + d, c) && !b[r + d][c]) { ms.push({ r: r + d, c }); if (r === sr && !b[r + 2 * d][c]) ms.push({ r: r + 2 * d, c }); }
+          [-1, 1].forEach(dc => { if (inB(r + d, c + dc) && b[r + d][c + dc]?.[0] === en) ms.push({ r: r + d, c: c + dc }); });
+        } else if (t === 'N') [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+          if (inB(r + dr, c + dc) && b[r + dr][c + dc]?.[0] !== col) ms.push({ r: r + dr, c: c + dc });
+        });
+        else if (t === 'B') slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+        else if (t === 'R') slide([[-1,0],[1,0],[0,-1],[0,1]]);
+        else if (t === 'Q') slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+        else if (t === 'K') [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr, dc]) => {
+          if (inB(r + dr, c + dc) && b[r + dr][c + dc]?.[0] !== col) ms.push({ r: r + dr, c: c + dc });
+        });
+        return ms;
+      };
+      const inCheck = (b, col) => {
+        let k = null;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c] === col + 'K') k = { r, c };
+        if (!k) return false;
+        const en = col === 'w' ? 'b' : 'w';
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c]?.[0] === en && pseudo(b, r, c).some(m => m.r === k.r && m.c === k.c)) return true;
+        return false;
+      };
+      const applyM = (b, fr, fc, tr, tc) => {
+        const cp = b.map(row => [...row]); let p = cp[fr][fc]; cp[fr][fc] = '';
+        if (p === 'wP' && tr === 0) p = 'wQ'; if (p === 'bP' && tr === 7) p = 'bQ';
+        cp[tr][tc] = p; return cp;
+      };
+      const getLegals = (b, r, c) => b[r][c] ? pseudo(b, r, c).filter(m => !inCheck(applyM(b, r, c, m.r, m.c), b[r][c][0])) : [];
+      const allLegals = (b, col) => {
+        const res = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c]?.[0] === col) getLegals(b, r, c).forEach(m => res.push({ fr: r, fc: c, tr: m.r, tc: m.c }));
+        return res;
+      };
+      const reset = () => {
+        clearTimeout(timer);
+        board = [
+          ['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],
+          ['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],['','','','','','','',''],
+          ['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR']
+        ];
+        turn = 'w'; sel = null; legals = []; over = false;
+        status.textContent = "White's turn"; draw();
+      };
+      const step = (fr, fc, tr, tc) => {
+        board = applyM(board, fr, fc, tr, tc); sel = null; legals = []; turn = turn === 'w' ? 'b' : 'w';
+        const nxt = allLegals(board, turn);
+        if (!nxt.length) {
+          over = true;
+          status.textContent = inCheck(board, turn) ? `Checkmate! ${turn === 'w' ? 'Black' : 'White'} wins!` : 'Stalemate Draw!';
+          draw(); return;
+        }
+        status.textContent = (turn === 'w' ? "White's turn" : (mode === 'ai' ? 'AI thinking...' : "Black's turn")) + (inCheck(board, turn) ? ' — Check!' : '');
+        draw();
+        if (!over && mode === 'ai' && turn === 'b') {
+          timer = setTimeout(() => {
+            const ms = allLegals(board, 'b'); if (!ms.length) return;
+            let best = -1e9, pick = ms[0];
+            ms.forEach(m => {
+              const nb = applyM(board, m.fr, m.fc, m.tr, m.tc);
+              let sc = Math.random() * 10;
+              for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (nb[r][c]) sc += (nb[r][c][0] === 'b' ? 1 : -1) * VALS[nb[r][c][1]];
+              if (sc > best) { best = sc; pick = m; }
+            });
+            step(pick.fr, pick.fc, pick.tr, pick.tc);
+          }, 220);
+        }
+      };
+      const draw = () => {
+        const el = root.querySelector('#chB'); el.innerHTML = '';
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const sq = document.createElement('button'); sq.type = 'button';
+          sq.className = 'chess-sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+          if (sel?.r === r && sel?.c === c) sq.classList.add('selected');
+          if (legals.some(m => m.r === r && m.c === c)) sq.classList.add('legal');
+          sq.textContent = GLYPHS[board[r][c]] || '';
+          sq.onclick = () => {
+            if (over || (mode === 'ai' && turn === 'b')) return;
+            if (sel && legals.some(m => m.r === r && m.c === c)) { step(sel.r, sel.c, r, c); return; }
+            if (board[r][c]?.[0] === turn) { sel = { r, c }; legals = getLegals(board, r, c); }
+            else { sel = null; legals = []; }
+            draw();
+          };
+          el.appendChild(sq);
+        }
+      };
+      root.querySelector('#chAi').onclick = e => { mode = 'ai'; e.target.classList.add('active'); root.querySelector('#ch2p').classList.remove('active'); reset(); };
+      root.querySelector('#ch2p').onclick = e => { mode = '2p'; e.target.classList.add('active'); root.querySelector('#chAi').classList.remove('active'); reset(); };
+      root.querySelector('#chReset').onclick = reset;
+      reset();
+      return () => clearTimeout(timer);
+    });
+
+    // 2. CHECKERS (AI & 2P)
+    registerGame('checkers', 'Checkers (AI & 2P)', 'Board', (root, status) => {
+      let b = [], turn = 'r', sel = null, mode = 'ai', t = null;
+      root.innerHTML = `
+        <div class="mode-row">
+          <button type="button" class="mode-pill active" id="ckAi">vs AI (Red)</button>
+          <button type="button" class="mode-pill" id="ck2p">2 Players</button>
+        </div>
+        <div class="chess-board" id="ckB"></div>
+        <button type="button" class="action-btn" id="ckR">New Checkers</button>`;
+      const init = () => {
+        clearTimeout(t); turn = 'r'; sel = null;
+        b = Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => {
+          if ((r + c) % 2 === 1) { if (r < 3) return 'b'; if (r > 4) return 'r'; }
+          return '';
+        }));
+        status.textContent = "Red's turn"; draw();
+      };
+      const getMoves = (col) => {
+        const ms = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const p = b[r][c]; if (!p || p[0] !== col) continue;
+          const dirs = p === 'R' || p === 'B' ? [[-1,-1],[-1,1],[1,-1],[1,1]] : (col === 'r' ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]]);
+          dirs.forEach(([dr, dc]) => {
+            const nr = r + dr, nc = c + dc, jr = r + 2 * dr, jc = c + 2 * dc;
+            if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && !b[nr][nc]) ms.push({ fr: r, fc: c, tr: nr, tc: nc });
+            if (jr >= 0 && jr < 8 && jc >= 0 && jc < 8 && !b[jr][jc] && b[nr][nc] && b[nr][nc][0] !== col)
+              ms.push({ fr: r, fc: c, tr: jr, tc: jc, cap: [nr, nc] });
+          });
+        }
+        const caps = ms.filter(m => m.cap);
+        return caps.length ? caps : ms;
+      };
+      const exec = m => {
+        let p = b[m.fr][m.fc]; b[m.fr][m.fc] = '';
+        if (m.cap) b[m.cap[0]][m.cap[1]] = '';
+        if (p === 'r' && m.tr === 0) p = 'R'; if (p === 'b' && m.tr === 7) p = 'B';
+        b[m.tr][m.tc] = p; sel = null; turn = turn === 'r' ? 'b' : 'r';
+        const nxt = getMoves(turn);
+        if (!nxt.length) { status.textContent = `${turn === 'r' ? 'Black' : 'Red'} Wins!`; draw(); return; }
+        status.textContent = turn === 'r' ? "Red's turn" : (mode === 'ai' ? 'AI thinking...' : "Black's turn");
+        draw();
+        if (mode === 'ai' && turn === 'b') t = setTimeout(() => { const ms = getMoves('b'); if (ms.length) exec(ms[Math.floor(Math.random() * ms.length)]); }, 260);
+      };
+      const draw = () => {
+        const el = root.querySelector('#ckB'); el.innerHTML = '';
+        const legal = getMoves(turn);
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const sq = document.createElement('button'); sq.type = 'button';
+          sq.className = 'chess-sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+          if (sel?.r === r && sel?.c === c) sq.classList.add('selected');
+          if (sel && legal.some(m => m.fr === sel.r && m.fc === sel.c && m.tr === r && m.tc === c)) sq.classList.add('legal');
+          const p = b[r][c];
+          if (p) sq.textContent = p === 'r' ? '🔴' : p === 'R' ? '👑' : p === 'b' ? '⚫' : '♛';
+          sq.onclick = () => {
+            if (mode === 'ai' && turn === 'b') return;
+            const mv = sel && legal.find(m => m.fr === sel.r && m.fc === sel.c && m.tr === r && m.tc === c);
+            if (mv) { exec(mv); return; }
+            sel = b[r][c]?.[0] === turn ? { r, c } : null; draw();
+          };
+          el.appendChild(sq);
+        }
+      };
+      root.querySelector('#ckAi').onclick = e => { mode = 'ai'; e.target.classList.add('active'); root.querySelector('#ck2p').classList.remove('active'); init(); };
+      root.querySelector('#ck2p').onclick = e => { mode = '2p'; e.target.classList.add('active'); root.querySelector('#ckAi').classList.remove('active'); init(); };
+      root.querySelector('#ckR').onclick = init;
+      init(); return () => clearTimeout(t);
+    });
+
+    // 3. CONNECT 4 (AI & 2P)
+    registerGame('connect4', 'Connect 4 (AI & 2P)', 'Board', (root, status) => {
+      let grid = [], turn = 1, over = false, mode = 'ai';
+      root.innerHTML = `
+        <div class="mode-row">
+          <button type="button" class="mode-pill active" id="c4Ai">vs AI (You = Red)</button>
+          <button type="button" class="mode-pill" id="c42p">2 Players</button>
+        </div>
+        <div class="board-grid" id="c4G" style="grid-template-columns:repeat(7,40px);"></div>
+        <button type="button" class="action-btn" id="c4R">New Connect 4</button>`;
+      const init = () => { grid = Array.from({ length: 6 }, () => Array(7).fill(0)); turn = 1; over = false; status.textContent = 'Red Turn'; draw(); };
+      const checkWin = p => {
+        for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+          if (c + 3 < 7 && [0,1,2,3].every(i => grid[r][c + i] === p)) return true;
+          if (r + 3 < 6 && [0,1,2,3].every(i => grid[r + i][c] === p)) return true;
+          if (r + 3 < 6 && c + 3 < 7 && [0,1,2,3].every(i => grid[r + i][c + i] === p)) return true;
+          if (r - 3 >= 0 && c + 3 < 7 && [0,1,2,3].every(i => grid[r - i][c + i] === p)) return true;
+        }
+        return false;
+      };
+      const drop = col => {
+        if (over) return false;
+        for (let r = 5; r >= 0; r--) {
+          if (grid[r][col] === 0) {
+            grid[r][col] = turn;
+            if (checkWin(turn)) { over = true; status.textContent = `${turn === 1 ? 'Red' : 'Yellow'} Wins! 🎉`; draw(); return true; }
+            if (grid[0].every(v => v !== 0)) { over = true; status.textContent = 'Draw!'; draw(); return true; }
+            turn = turn === 1 ? 2 : 1;
+            status.textContent = turn === 1 ? 'Red Turn' : 'Yellow Turn';
+            draw();
+            if (!over && mode === 'ai' && turn === 2) {
+              const valid = [0,1,2,3,4,5,6].filter(c => grid[0][c] === 0);
+              if (valid.length) setTimeout(() => drop(valid[Math.floor(Math.random() * valid.length)]), 200);
+            }
+            return true;
+          }
+        }
+        return false;
+      };
+      const draw = () => {
+        const el = root.querySelector('#c4G'); el.innerHTML = '';
+        for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cell-btn';
+          btn.style.width = '40px'; btn.style.height = '40px'; btn.style.borderRadius = '50%';
+          btn.style.background = grid[r][c] === 1 ? '#ff0033' : grid[r][c] === 2 ? '#eab308' : '#090c10';
+          btn.onclick = () => { if (!(mode === 'ai' && turn === 2)) drop(c); };
+          el.appendChild(btn);
+        }
+      };
+      root.querySelector('#c4Ai').onclick = e => { mode = 'ai'; e.target.classList.add('active'); root.querySelector('#c42p').classList.remove('active'); init(); };
+      root.querySelector('#c42p').onclick = e => { mode = '2p'; e.target.classList.add('active'); root.querySelector('#c4Ai').classList.remove('active'); init(); };
+      root.querySelector('#c4R').onclick = init;
+      init();
+    });
+
+    // 4. TIC-TAC-TOE
+    registerGame('ttt', 'Tic-Tac-Toe', 'Board', (root, status) => {
+      let c = Array(9).fill(''), over = false;
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      root.innerHTML = `<div class="board-grid" id="tttG" style="grid-template-columns:repeat(3,82px);"></div><button type="button" class="action-btn" id="tttR">Reset</button>`;
+      const init = () => { c = Array(9).fill(''); over = false; status.textContent = 'Your turn (X)'; draw(); };
+      const draw = () => {
+        const el = root.querySelector('#tttG'); el.innerHTML = '';
+        c.forEach((v, i) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '82px'; b.style.height = '82px'; b.style.fontSize = '1.9rem';
+          b.style.color = v === 'X' ? '#58a6ff' : '#ff4d6d'; b.textContent = v;
+          b.onclick = () => {
+            if (over || c[i]) return;
+            c[i] = 'X';
+            if (wins.some(w => w.every(x => c[x] === 'X'))) { over = true; status.textContent = 'You Win! 🎉'; draw(); return; }
+            if (!c.includes('')) { over = true; status.textContent = 'Draw!'; draw(); return; }
+            const emp = c.map((x, idx) => x ? null : idx).filter(x => x !== null);
+            c[emp[Math.floor(Math.random() * emp.length)]] = 'O';
+            if (wins.some(w => w.every(x => c[x] === 'O'))) { over = true; status.textContent = 'AI Wins!'; }
+            draw();
+          };
+          el.appendChild(b);
+        });
+      };
+      root.querySelector('#tttR').onclick = init;
+      init();
+    });
+
+    // 5. OTHELLO / REVERSI
+    registerGame('othello', 'Othello / Reversi', 'Board', (root, status) => {
+      let b = [], turn = 1;
+      root.innerHTML = `<div class="board-grid" id="othG" style="grid-template-columns:repeat(8,36px);"></div><button type="button" class="action-btn" id="othR">New Othello</button>`;
+      const dirs = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      const flips = (r, c, p) => {
+        if (b[r][c] !== 0) return [];
+        const en = p === 1 ? 2 : 1, all = [];
+        dirs.forEach(([dr, dc]) => {
+          let nr = r + dr, nc = c + dc, line = [];
+          while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === en) { line.push([nr, nc]); nr += dr; nc += dc; }
+          if (line.length && nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === p) all.push(...line);
+        });
+        return all;
+      };
+      const init = () => {
+        b = Array.from({ length: 8 }, () => Array(8).fill(0));
+        b[3][3] = 2; b[3][4] = 1; b[4][3] = 1; b[4][4] = 2; turn = 1;
+        status.textContent = 'Black (You) vs White (AI)'; draw();
+      };
+      const draw = () => {
+        const el = root.querySelector('#othG'); el.innerHTML = '';
+        let c1 = 0, c2 = 0;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          if (b[r][c] === 1) c1++; if (b[r][c] === 2) c2++;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cell-btn';
+          btn.style.width = '36px'; btn.style.height = '36px'; btn.style.background = '#14532d';
+          btn.textContent = b[r][c] === 1 ? '⚫' : b[r][c] === 2 ? '⚪' : (flips(r, c, 1).length ? '·' : '');
+          btn.onclick = () => {
+            const f = flips(r, c, 1); if (!f.length) return;
+            b[r][c] = 1; f.forEach(([fr, fc]) => b[fr][fc] = 1);
+            // AI move
+            const aiMoves = [];
+            for (let ar = 0; ar < 8; ar++) for (let ac = 0; ac < 8; ac++) { const af = flips(ar, ac, 2); if (af.length) aiMoves.push({ ar, ac, af }); }
+            if (aiMoves.length) {
+              aiMoves.sort((a, z) => z.af.length - a.af.length);
+              b[aiMoves[0].ar][aiMoves[0].ac] = 2; aiMoves[0].af.forEach(([fr, fc]) => b[fr][fc] = 2);
+            }
+            draw();
+          };
+          el.appendChild(btn);
+        }
+        status.textContent = `Black: ${c1} | White: ${c2}`;
+      };
+      root.querySelector('#othR').onclick = init;
+      init();
+    });
+
+    // 6. 2048
+    registerGame('g2048', '2048 Puzzle', 'Puzzle', (root, status) => {
+      let g = [], sc = 0;
+      root.innerHTML = `
+        <div class="board-grid" id="g2G" style="grid-template-columns:repeat(4,64px);background:#090c10;padding:8px;border-radius:10px;"></div>
+        <div class="dpad"><div></div><button id="u2">▲</button><div></div><button id="l2">◀</button><button id="d2">▼</button><button id="r2">▶</button></div>
+        <button type="button" class="action-btn" id="rst2">New 2048</button>`;
+      const spawn = () => {
+        const e = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!g[r][c]) e.push([r, c]);
+        if (e.length) { const [r, c] = e[Math.floor(Math.random() * e.length)]; g[r][c] = Math.random() < 0.9 ? 2 : 4; }
+      };
+      const slide = row => {
+        let a = row.filter(Boolean);
+        for (let i = 0; i < a.length - 1; i++) if (a[i] === a[i + 1]) { a[i] *= 2; sc += a[i]; a.splice(i + 1, 1); }
+        while (a.length < 4) a.push(0); return a;
+      };
+      const mv = d => {
+        const p = JSON.stringify(g);
+        if (d === 'L') for (let r = 0; r < 4; r++) g[r] = slide(g[r]);
+        if (d === 'R') for (let r = 0; r < 4; r++) g[r] = slide([...g[r]].reverse()).reverse();
+        if (d === 'U') for (let c = 0; c < 4; c++) { const col = slide([g[0][c],g[1][c],g[2][c],g[3][c]]); for (let r = 0; r < 4; r++) g[r][c] = col[r]; }
+        if (d === 'D') for (let c = 0; c < 4; c++) { const col = slide([g[3][c],g[2][c],g[1][c],g[0][c]]).reverse(); for (let r = 0; r < 4; r++) g[r][c] = col[r]; }
+        if (JSON.stringify(g) !== p) { spawn(); draw(); }
+      };
+      const draw = () => {
+        status.textContent = `Score: ${sc}`;
+        const el = root.querySelector('#g2G'); el.innerHTML = '';
+        g.flat().forEach(v => {
+          const d = document.createElement('div'); d.className = 'cell-btn';
+          d.style.width = '64px'; d.style.height = '64px'; d.style.fontSize = '1.2rem';
+          d.style.background = v ? '#1f6feb' : '#161b22'; d.textContent = v || '';
+          el.appendChild(d);
+        });
+      };
+      const init = () => { g = Array.from({ length: 4 }, () => Array(4).fill(0)); sc = 0; spawn(); spawn(); draw(); };
+      root.querySelector('#u2').onclick = () => mv('U'); root.querySelector('#d2').onclick = () => mv('D');
+      root.querySelector('#l2').onclick = () => mv('L'); root.querySelector('#r2').onclick = () => mv('R');
+      root.querySelector('#rst2').onclick = init;
+      init();
+    });
+
+    // 7. MINESWEEPER
+    registerGame('mines', 'Minesweeper', 'Puzzle', (root, status) => {
+      const N = 8, MINES = 10; let grid = [], over = false;
+      root.innerHTML = `<div class="board-grid" id="msG" style="grid-template-columns:repeat(8,36px);"></div><button type="button" class="action-btn" id="msR">New Mines</button>`;
+      const init = () => {
+        over = false;
+        grid = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ m: false, rev: false, cnt: 0 })));
+        let placed = 0;
+        while (placed < MINES) {
+          const r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+          if (!grid[r][c].m) { grid[r][c].m = true; placed++; }
+        }
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (grid[r + dr]?.[c + dc]?.m) cnt++;
+          grid[r][c].cnt = cnt;
+        }
+        status.textContent = `Clear all safe tiles (${MINES} mines)`; draw();
+      };
+      const reveal = (r, c) => {
+        if (over || !grid[r]?.[c] || grid[r][c].rev) return;
+        grid[r][c].rev = true;
+        if (grid[r][c].m) { over = true; status.textContent = 'Boom! Hit a mine 💥'; grid.flat().forEach(x => x.rev = true); draw(); return; }
+        if (grid[r][c].cnt === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) reveal(r + dr, c + dc);
+        if (grid.flat().filter(x => !x.m && !x.rev).length === 0) { over = true; status.textContent = 'You Cleared the Minefield! 🎉'; }
+        draw();
+      };
+      const draw = () => {
+        const el = root.querySelector('#msG'); el.innerHTML = '';
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          const cell = grid[r][c], b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '36px'; b.style.height = '36px';
+          if (cell.rev) { b.style.background = '#1f2937'; b.textContent = cell.m ? '💣' : (cell.cnt || ''); }
+          b.onclick = () => reveal(r, c);
+          el.appendChild(b);
+        }
+      };
+      root.querySelector('#msR').onclick = init;
+      init();
+    });
+
+    // 8. SLIDING 15 PUZZLE
+    registerGame('slide15', '15 Sliding Puzzle', 'Puzzle', (root, status) => {
+      let arr = [];
+      root.innerHTML = `<div class="board-grid" id="s15G" style="grid-template-columns:repeat(4,62px);"></div><button type="button" class="action-btn" id="s15R">Shuffle</button>`;
+      const init = () => {
+        arr = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+        for (let i = 0; i < 120; i++) {
+          const z = arr.indexOf(0), zr = Math.floor(z / 4), zc = z % 4;
+          const nbs = [[zr-1,zc],[zr+1,zc],[zr,zc-1],[zr,zc+1]].filter(([r,c]) => r>=0&&r<4&&c>=0&&c<4).map(([r,c]) => r*4+c);
+          const pick = nbs[Math.floor(Math.random() * nbs.length)];
+          [arr[z], arr[pick]] = [arr[pick], arr[z]];
+        }
+        status.textContent = 'Order tiles 1 to 15'; draw();
+      };
+      const draw = () => {
+        const el = root.querySelector('#s15G'); el.innerHTML = '';
+        arr.forEach((v, idx) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '62px'; b.style.height = '62px'; b.style.fontSize = '1.2rem';
+          b.style.opacity = v === 0 ? '0.25' : '1'; b.textContent = v || '';
+          b.onclick = () => {
+            const z = arr.indexOf(0);
+            if (Math.abs(Math.floor(idx/4) - Math.floor(z/4)) + Math.abs((idx%4) - (z%4)) === 1) {
+              [arr[z], arr[idx]] = [arr[idx], arr[z]];
+              if (arr.slice(0, 15).every((x, i) => x === i + 1)) status.textContent = 'Solved! 🎉';
+              draw();
+            }
+          };
+          el.appendChild(b);
+        });
+      };
+      root.querySelector('#s15R').onclick = init;
+      init();
+    });
+
+    // 9. LIGHTS OUT
+    registerGame('lights', 'Lights Out', 'Puzzle', (root, status) => {
+      let g = [];
+      root.innerHTML = `<div class="board-grid" id="loG" style="grid-template-columns:repeat(5,52px);"></div><button type="button" class="action-btn" id="loR">New Lights</button>`;
+      const toggle = (r, c) => [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => { if (g[r+dr]?.[c+dc] !== undefined) g[r+dr][c+dc] ^= 1; });
+      const init = () => {
+        g = Array.from({ length: 5 }, () => Array(5).fill(0));
+        for (let i = 0; i < 8; i++) toggle(Math.floor(Math.random()*5), Math.floor(Math.random()*5));
+        status.textContent = 'Turn all yellow lights off!'; draw();
+      };
+      const draw = () => {
+        const el = root.querySelector('#loG'); el.innerHTML = '';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '52px'; b.style.height = '52px';
+          b.style.background = g[r][c] ? '#eab308' : '#161b22';
+          b.onclick = () => {
+            toggle(r, c);
+            if (g.flat().every(v => v === 0)) status.textContent = 'All Lights Out! You Win! 🎉';
+            draw();
+          };
+          el.appendChild(b);
+        }
+      };
+      root.querySelector('#loR').onclick = init;
+      init();
+    });
+
+    // 10. MINI SUDOKU (4x4)
+    registerGame('sudoku', 'Mini Sudoku 4x4', 'Puzzle', (root, status) => {
+      const SOL = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
+      let cur = [];
+      root.innerHTML = `<div class="board-grid" id="sdG" style="grid-template-columns:repeat(4,62px);"></div><button type="button" class="action-btn" id="sdR">Reset Sudoku</button>`;
+      const init = () => {
+        cur = SOL.map(r => r.map(v => Math.random() < 0.5 ? v : 0));
+        status.textContent = 'Click empty cells to cycle 1–4'; draw();
+      };
+      const draw = () => {
+        const el = root.querySelector('#sdG'); el.innerHTML = '';
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '62px'; b.style.height = '62px'; b.style.fontSize = '1.3rem';
+          b.textContent = cur[r][c] || '';
+          b.onclick = () => {
+            cur[r][c] = (cur[r][c] % 4) + 1;
+            if (JSON.stringify(cur) === JSON.stringify(SOL)) status.textContent = 'Sudoku Solved! 🎉';
+            draw();
+          };
+          el.appendChild(b);
+        }
+      };
+      root.querySelector('#sdR').onclick = init;
+      init();
+    });
+
+    // 11. MEMORY MATCH
+    registerGame('memory', 'Memory Match', 'Puzzle', (root, status) => {
+      const icons = ['🎮','🔥','🚀','⚡','🎯','🏆','💎','🎬'];
+      let deck = [], open = [], matched = 0, moves = 0;
+      root.innerHTML = `<div class="board-grid" id="mmG" style="grid-template-columns:repeat(4,64px);"></div><button type="button" class="action-btn" id="mmR">Shuffle</button>`;
+      const init = () => { deck = [...icons, ...icons].sort(() => Math.random() - 0.5); open = []; matched = 0; moves = 0; status.textContent = 'Moves: 0'; draw(); };
+      const draw = () => {
+        const el = root.querySelector('#mmG'); el.innerHTML = '';
+        deck.forEach((ic, i) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+          b.style.width = '64px'; b.style.height = '64px'; b.style.fontSize = '1.5rem';
+          const isOpen = open.includes(i) || ic === null;
+          b.textContent = ic === null ? '✅' : (open.includes(i) ? ic : '?');
+          b.onclick = () => {
+            if (open.length >= 2 || isOpen) return;
+            open.push(i); draw();
+            if (open.length === 2) {
+              moves++; status.textContent = `Moves: ${moves}`;
+              const [a, z] = open;
+              if (deck[a] === deck[z]) {
+                setTimeout(() => { deck[a] = deck[z] = null; open = []; matched++; if (matched === 8) status.textContent = `Completed in ${moves} moves! 🎉`; draw(); }, 350);
+              } else setTimeout(() => { open = []; draw(); }, 600);
+            }
+          };
+          el.appendChild(b);
+        });
+      };
+      root.querySelector('#mmR').onclick = init;
+      init();
+    });
+
+    // 12. SIMON SAYS
+    registerGame('simon', 'Simon Says', 'Reflex', (root, status) => {
+      const cols = ['#ef4444','#22c55e','#3b82f6','#eab308'];
+      let seq = [], userIdx = 0, locked = false;
+      root.innerHTML = `<div class="board-grid" id="smG" style="grid-template-columns:repeat(2,110px);gap:10px;"></div><button type="button" class="action-btn" id="smR">Start Simon</button>`;
+      const btns = cols.map((col, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+        b.style.width = '110px'; b.style.height = '110px'; b.style.background = col; b.style.opacity = '0.55';
+        b.onclick = () => {
+          if (locked || !seq.length) return;
+          flash(i);
+          if (seq[userIdx] === i) {
+            userIdx++;
+            if (userIdx === seq.length) setTimeout(nextRound, 500);
+          } else { status.textContent = `Wrong! Reached Level ${seq.length}`; seq = []; }
+        };
+        root.querySelector('#smG').appendChild(b);
+        return b;
+      });
+      const flash = i => { btns[i].style.opacity = '1'; setTimeout(() => btns[i].style.opacity = '0.55', 260); };
+      const nextRound = () => {
+        locked = true; userIdx = 0; seq.push(Math.floor(Math.random() * 4));
+        status.textContent = `Level ${seq.length} — Watch!`;
+        seq.forEach((c, idx) => setTimeout(() => { flash(c); if (idx === seq.length - 1) { locked = false; status.textContent = `Level ${seq.length} — Your Turn!`; } }, (idx + 1) * 520));
+      };
+      root.querySelector('#smR').onclick = () => { seq = []; nextRound(); };
+      status.textContent = 'Press Start Simon';
+    });
+
+    // 13. REACTION TIME TEST
+    registerGame('reaction', 'Reaction Speed', 'Reflex', (root, status) => {
+      let state = 'idle', start = 0, t = null;
+      const pad = document.createElement('button'); pad.type = 'button'; pad.className = 'cell-btn';
+      pad.style.width = '100%'; pad.style.height = '200px'; pad.style.fontSize = '1.25rem';
+      pad.textContent = 'Click to Start Reaction Test';
+      pad.onclick = () => {
+        if (state === 'idle' || state === 'done') {
+          state = 'wait'; pad.style.background = '#dc2626'; pad.textContent = 'Wait for GREEN...';
+          t = setTimeout(() => { state = 'go'; pad.style.background = '#16a34a'; pad.textContent = 'CLICK NOW!'; start = performance.now(); }, 1200 + Math.random() * 2500);
+        } else if (state === 'wait') {
+          clearTimeout(t); state = 'done'; pad.style.background = '#161b22'; pad.textContent = 'Too early! Click to retry.';
+        } else if (state === 'go') {
+          const ms = Math.round(performance.now() - start);
+          state = 'done'; pad.style.background = '#161b22'; pad.textContent = `${ms} ms! Click to try again.`;
+          status.textContent = `Last Reaction: ${ms} ms`;
+        }
+      };
+      root.appendChild(pad);
+      return () => clearTimeout(t);
+    });
+
+    // 14. AIM TRAINER
+    registerGame('aim', 'Aim Trainer (20s)', 'Reflex', (root, status) => {
+      let hits = 0, left = 20, iv = null;
+      root.innerHTML = `<div id="aimArena" style="position:relative;width:100%;height:240px;background:#090c10;border:1px solid #30363d;border-radius:10px;overflow:hidden;"></div><button type="button" class="action-btn" id="aimR">Start 20s Aim</button>`;
+      const arena = root.querySelector('#aimArena');
+      const spawn = () => {
+        arena.innerHTML = '';
+        const dot = document.createElement('button'); dot.type = 'button';
+        dot.style.cssText = `position:absolute;width:36px;height:36px;border-radius:50%;background:#ff0033;border:2px solid #fff;left:${Math.random()*(arena.clientWidth-40)}px;top:${Math.random()*195}px;`;
+        dot.onclick = () => { if (left > 0) { hits++; status.textContent = `Hits: ${hits} | Time: ${left}s`; spawn(); } };
+        arena.appendChild(dot);
+      };
+      root.querySelector('#aimR').onclick = () => {
+        clearInterval(iv); hits = 0; left = 20; status.textContent = 'Hits: 0 | Time: 20s'; spawn();
+        iv = setInterval(() => {
+          left--; status.textContent = `Hits: ${hits} | Time: ${left}s`;
+          if (left <= 0) { clearInterval(iv); arena.innerHTML = ''; status.textContent = `Final Score: ${hits} targets! 🎯`; }
+        }, 1000);
+      };
+      return () => clearInterval(iv);
+    });
+
+    // 15. WHACK-A-MOLE
+    registerGame('mole', 'Whack-a-Mole', 'Reflex', (root, status) => {
+      let sc = 0, active = -1, iv = null, t = 25;
+      root.innerHTML = `<div class="board-grid" id="wmG" style="grid-template-columns:repeat(3,82px);"></div><button type="button" class="action-btn" id="wmR">Start Whack</button>`;
+      const cells = Array.from({ length: 9 }, (_, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+        b.style.width = '82px'; b.style.height = '82px'; b.style.fontSize = '1.8rem';
+        b.onclick = () => { if (i === active) { sc += 10; active = -1; b.textContent = '💥'; status.textContent = `Score: ${sc} | ${t}s`; } };
+        root.querySelector('#wmG').appendChild(b); return b;
+      });
+      root.querySelector('#wmR').onclick = () => {
+        clearInterval(iv); sc = 0; t = 25;
+        iv = setInterval(() => {
+          t--; cells.forEach(c => c.textContent = '');
+          if (t <= 0) { clearInterval(iv); active = -1; status.textContent = `Time Up! Score: ${sc}`; return; }
+          active = Math.floor(Math.random() * 9); cells[active].textContent = '🐹';
+          status.textContent = `Score: ${sc} | ${t}s`;
+        }, 650);
+      };
+      return () => clearInterval(iv);
+    });
+
+    // 16. ROCK PAPER SCISSORS
+    registerGame('rps', 'Rock Paper Scissors', 'Arcade', (root, status) => {
+      let w = 0, l = 0;
+      const opts = [['🪨','Rock'],['📄','Paper'],['✂️','Scissors']];
+      root.innerHTML = `<div class="cta-group cta-center" id="rpsB"></div>`;
+      opts.forEach(([ic, name], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cell-btn';
+        b.style.padding = '1rem 1.2rem'; b.style.fontSize = '1.2rem'; b.textContent = `${ic} ${name}`;
+        b.onclick = () => {
+          const ai = Math.floor(Math.random() * 3);
+          const res = i === ai ? 'Draw!' : ((i + 1) % 3 === ai ? (l++, 'AI Wins!') : (w++, 'You Win! 🎉'));
+          status.textContent = `You: ${ic} vs AI: ${opts[ai][0]} → ${res} (${w}W - ${l}L)`;
+        };
+        root.querySelector('#rpsB').appendChild(b);
+      });
+    });
+
+    // 17. COIN FLIP STREAK
+    registerGame('coin', 'Coin Flip Streak', 'Arcade', (root, status) => {
+      let streak = 0, best = 0;
+      root.innerHTML = `<div class="cta-group cta-center"><button class="action-btn" id="cH">Heads</button><button class="action-btn" id="cT">Tails</button></div>`;
+      const flip = guess => {
+        const res = Math.random() < 0.5 ? 'Heads' : 'Tails';
+        if (guess === res) { streak++; if (streak > best) best = streak; status.textContent = `It's ${res}! Streak: ${streak} (Best: ${best}) 🔥`; }
+        else { streak = 0; status.textContent = `It's ${res}! Streak reset. (Best: ${best})`; }
+      };
+      root.querySelector('#cH').onclick = () => flip('Heads');
+      root.querySelector('#cT').onclick = () => flip('Tails');
+    });
+
+    // 18. HIGHER OR LOWER
+    registerGame('hilow', 'Higher or Lower', 'Arcade', (root, status) => {
+      let cur = Math.floor(Math.random() * 13) + 1, sc = 0;
+      status.textContent = `Current Card: ${cur} (1–13) | Score: 0`;
+      root.innerHTML = `<div class="cta-group cta-center"><button class="action-btn" id="hiB">Higher ▲</button><button class="action-btn" id="loB">Lower ▼</button></div>`;
+      const guess = dir => {
+        const nxt = Math.floor(Math.random() * 13) + 1;
+        const win = (dir === 'hi' && nxt >= cur) || (dir === 'lo' && nxt <= cur);
+        sc = win ? sc + 1 : 0; cur = nxt;
+        status.textContent = `${win ? 'Correct!' : 'Missed!'} Card is now ${cur} | Streak: ${sc}`;
+      };
+      root.querySelector('#hiB').onclick = () => guess('hi');
+      root.querySelector('#loB').onclick = () => guess('lo');
+    });
+
+    renderCatalog();
+  </script>
+
+  <!-- PASTE PACK 2 (GAMES 19-36) AND PACK 3 (GAMES 37-52) RIGHT BELOW THIS LINE -->
+
+</body>
+</html>c
