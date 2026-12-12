@@ -2007,5 +2007,204 @@
 
     renderCatalog();
   </script>
+<section id="video-studio" style="max-width:720px;margin:2.5rem auto;padding:1.5rem;background:var(--surface,#161b22);border:1px solid var(--border,#30363d);border-radius:16px;">
+  <h2 style="margin-bottom:0.4rem;">🎬 @maaranvibes 9:16 Video Maker (Unlimited)</h2>
+  <p style="color:var(--muted,#8b949e);font-size:0.9rem;margin-bottom:1rem;">Paste your script (one line per scene). Renders a 9:16 vertical video with voiceover & animated captions right in your browser.</p>
+
+  <textarea id="vidScript" rows="5" placeholder="One scene per line..." style="width:100%;padding:0.75rem;border-radius:10px;background:#090c10;color:#e6edf3;border:1px solid #30363d;font-size:0.92rem;margin-bottom:0.85rem;">Nobody talks about this secret trick.
+Most creators waste hours editing.
+With one click on Maaran Vibes,
+Your script turns into a full Short.
+Subscribe for more daily hacks!</textarea>
+
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+    <select id="vidStyle" style="flex:1;min-width:150px;padding:0.5rem;border-radius:8px;background:#090c10;color:#e6edf3;border:1px solid #30363d;">
+      <option value="cyber">Theme: Neon Cyber</option>
+      <option value="crimson">Theme: Intense Red</option>
+      <option value="gold">Theme: Motivation Gold</option>
+    </select>
+    <select id="vidSecPerLine" style="flex:1;min-width:150px;padding:0.5rem;border-radius:8px;background:#090c10;color:#e6edf3;border:1px solid #30363d;">
+      <option value="3">3 sec per line</option>
+      <option value="4" selected>4 sec per line</option>
+      <option value="5">5 sec per line</option>
+    </select>
+  </div>
+
+  <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+    <button type="button" id="vidRenderBtn" onclick="renderBrowserShort()" style="background:#2ea043;color:#fff;border:none;border-radius:8px;padding:0.65rem 1.25rem;font-weight:800;cursor:pointer;">▶ Generate & Record Video</button>
+    <a id="vidDownloadLink" download="maaranvibes-short.webm" style="display:none;background:#58a6ff;color:#0d1117;border-radius:8px;padding:0.65rem 1.25rem;font-weight:800;text-decoration:none;">⬇ Download Video</a>
+    <span id="vidStatus" style="font-size:0.85rem;color:#8b949e;font-weight:600;">Ready</span>
+  </div>
+
+  <div style="display:flex;justify-content:center;">
+    <canvas id="shortCanvas" width="540" height="960" style="width:270px;height:480px;border-radius:12px;border:1px solid #30363d;background:#07090e;"></canvas>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mespeak@2.0.2/mespeak.min.js"></script>
+<script>
+  if (window.meSpeak && !meSpeak.isConfigLoaded()) {
+    meSpeak.loadConfig("https://cdn.jsdelivr.net/npm/mespeak@2.0.2/mespeak_config.json");
+    meSpeak.loadVoice("https://cdn.jsdelivr.net/npm/mespeak@2.0.2/voices/en/en.json");
+  }
+
+  async function renderBrowserShort() {
+    const lines = document.getElementById('vidScript').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) return;
+
+    const btn = document.getElementById('vidRenderBtn');
+    const status = document.getElementById('vidStatus');
+    const dl = document.getElementById('vidDownloadLink');
+    const canvas = document.getElementById('shortCanvas');
+    const ctx = canvas.getContext('2d');
+    const secPerLine = Number(document.getElementById('vidSecPerLine').value) || 4;
+    const style = document.getElementById('vidStyle').value;
+
+    const palettes = {
+      cyber: { bg1: '#050814', bg2: '#0d2538', accent: '#00f0ff', pill: '#ff0055' },
+      crimson: { bg1: '#120408', bg2: '#3b0914', accent: '#ff2a55', pill: '#facc15' },
+      gold: { bg1: '#0c0a06', bg2: '#2b210a', accent: '#facc15', pill: '#10b981' }
+    };
+    const pal = palettes[style] || palettes.cyber;
+
+    btn.disabled = true;
+    dl.style.display = 'none';
+    status.textContent = 'Recording video in real time...';
+
+    // Mix Canvas Video + WebAudio TTS Stream
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const dest = audioCtx.createMediaStreamDestination();
+    const canvasStream = canvas.captureStream(30);
+    const combinedStream = new MediaStream([
+      ...canvasStream.getVideoTracks(),
+      ...dest.stream.getAudioTracks()
+    ]);
+
+    const recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+    const chunks = [];
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      dl.href = URL.createObjectURL(blob);
+      dl.style.display = 'inline-block';
+      status.textContent = 'Done! Click Download Video.';
+      btn.disabled = false;
+      audioCtx.close();
+    };
+
+    recorder.start();
+
+    const speakIntoStream = (txt) => {
+      if (!window.meSpeak || !meSpeak.isVoiceLoaded()) return;
+      const raw = meSpeak.speak(txt, { rawdata: 'array', speed: 160, pitch: 48 });
+      if (!raw) return;
+      audioCtx.decodeAudioData(new Uint8Array(raw).buffer, (buf) => {
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(dest);
+        src.connect(audioCtx.destination);
+        src.start();
+      });
+    };
+
+    const totalMs = lines.length * secPerLine * 1000;
+    const startTime = performance.now();
+    let lastScene = -1;
+
+    function drawFrame(now) {
+      const elapsed = now - startTime;
+      const sceneIdx = Math.min(lines.length - 1, Math.floor(elapsed / (secPerLine * 1000)));
+      const sceneProgress = (elapsed % (secPerLine * 1000)) / (secPerLine * 1000);
+
+      if (sceneIdx !== lastScene) {
+        lastScene = sceneIdx;
+        speakIntoStream(lines[sceneIdx]);
+      }
+
+      // Animated Background Gradient + Zoom
+      const zoom = 1 + sceneProgress * 0.08;
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-canvas.width / 2, -canvas.height / 2);
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, pal.bg1);
+      grad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle Animated Grid Lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 1;
+      const offset = (elapsed * 0.03) % 45;
+      for (let y = offset; y < canvas.height; y += 45) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Top Watermark Pill
+      ctx.fillStyle = pal.pill;
+      ctx.beginPath();
+      ctx.roundRect(160, 55, 220, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('@maaranvibes', canvas.width / 2, 80);
+
+      // Scene Counter
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`SCENE ${sceneIdx + 1} / ${lines.length}`, canvas.width / 2, 145);
+
+      // Word-Wrapped Center Caption with Pop-In Animation
+      const words = lines[sceneIdx].split(' ');
+      const linesOut = [];
+      let cur = '';
+      ctx.font = '900 44px sans-serif';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > 440) { linesOut.push(cur); cur = w; }
+        else cur = test;
+      }
+      if (cur) linesOut.push(cur);
+
+      const activeWordIdx = Math.floor(sceneProgress * words.length);
+      let wordCursor = 0;
+      const startY = canvas.height / 2 - ((linesOut.length - 1) * 32);
+
+      linesOut.forEach((lineStr, li) => {
+        const lineWords = lineStr.split(' ');
+        const fullW = ctx.measureText(lineStr).width;
+        let drawX = (canvas.width - fullW) / 2;
+        const drawY = startY + li * 64;
+
+        lineWords.forEach((lw) => {
+          const isHighlight = wordCursor === activeWordIdx;
+          ctx.fillStyle = isHighlight ? pal.accent : '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.fillText(lw, drawX, drawY);
+          drawX += ctx.measureText(lw + ' ').width;
+          wordCursor++;
+        });
+      });
+
+      // Bottom Progress Bar
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.fillRect(50, canvas.height - 60, canvas.width - 100, 10);
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(50, canvas.height - 60, (canvas.width - 100) * Math.min(1, elapsed / totalMs), 10);
+
+      if (elapsed < totalMs) {
+        requestAnimationFrame(drawFrame);
+      } else {
+        recorder.stop();
+      }
+    }
+
+    requestAnimationFrame(drawFrame);
+  }
+</script>
 </body>
 </html>
